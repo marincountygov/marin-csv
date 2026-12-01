@@ -45,6 +45,8 @@
     </marin-app-header>
 
     <main id="main" class="container app-main">
+      <!-- Written here, not left to the shell (which hides its own): some messages show only in this line. -->
+      <div id="app-status-message" role="status" aria-live="polite"></div>
       <section id="start" class="csv-workspace" data-tab-section="start" aria-labelledby="start-heading" aria-busy="false">
         <div id="csv-operation-status" class="csv-operation-status" role="status" aria-live="polite" aria-atomic="true" hidden>
           <progress id="csv-operation-progress" aria-label="Marin CSV operation in progress"></progress>
@@ -66,7 +68,7 @@
                 <button id="csv-new-button" type="button" class="action-button">Create new CSV</button>
                 <button id="csv-sample-button" type="button" class="action-button">Open sample</button>
               </div>
-              <input id="csv-file-input" class="csv-visually-hidden" type="file" tabindex="-1" accept=".csv,.tsv,.psv,.txt,text/csv,text/tab-separated-values,text/plain">
+              <input id="csv-file-input" class="csv-visually-hidden" type="file" tabindex="-1" aria-label="Choose a file to open" accept=".csv,.tsv,.psv,.txt,text/csv,text/tab-separated-values,text/plain">
               <p id="csv-local-note" class="csv-local-note">Your file stays in this browser. Marin CSV does not upload its contents.</p>
             </div>
           </div>
