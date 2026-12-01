@@ -1,5 +1,12 @@
 # Changelog
 
+## CSV-8 — 2026-12-01
+
+- Update the vendored Marin App Shell to 2.11.0, so the page no longer jumps as it loads.
+- Name the hidden file field for screen readers.
+- Write the status line in the page so its messages stay visible.
+- Check page markup with `audit-a11y.py`.
+
 ## CSV-7 — 2026-11-24
 
 - Update the vendored Marin App Shell from 1.24.0 to 2.2.0 and the pinned Marin
