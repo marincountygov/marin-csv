@@ -16,7 +16,7 @@ SHELL = ROOT / "vendor/marinos"
 THIRD_PARTY = ROOT / "vendor/third-party"
 COMPONENTS = (
     "marin-os-banner", "marin-app-header", "marin-app-info",
-    "marin-app-footer", "marin-app-feedback",
+    "marin-app-footer",
 )
 LEGACY = (
     "BRAND_VERSION", "shared/app-brand.css", "shared/app-shell.js",

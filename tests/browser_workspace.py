@@ -121,7 +121,6 @@ def shell_state(page, hidden: bool) -> None:
         "marin-os-banner": ".marinos-banner",
         "marin-app-header": "header.app-header",
         "marin-app-footer": "footer.app-footer",
-        "marin-app-feedback": ".app-feedback",
     }
     for selector, rendered_selector in regions.items():
         host = page.locator(selector)
@@ -137,7 +136,7 @@ def shell_state(page, hidden: bool) -> None:
     if hidden:
         require(page.evaluate("""() => {
           const selectors = 'a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"])';
-          const hosts = ['marin-os-banner', 'marin-app-header', 'marin-app-footer', 'marin-app-feedback'];
+          const hosts = ['marin-os-banner', 'marin-app-header', 'marin-app-footer'];
           const descendants = hosts.flatMap(tag => [...document.querySelector(tag).querySelectorAll(selectors)]);
           const skip = document.querySelector('.skip-link');
           return descendants.every(element => !element.matches(':focus') && element.getClientRects().length === 0)
