@@ -741,7 +741,6 @@
         document.querySelector("marin-os-banner"),
         document.querySelector("marin-app-header"),
         document.querySelector("marin-app-footer"),
-        document.querySelector("marin-app-feedback"),
       ].filter(Boolean);
     }
 
