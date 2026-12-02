@@ -939,8 +939,7 @@ body[data-workspace-mode="expanded"] {
 body[data-workspace-mode="expanded"] > .skip-link[hidden],
 body[data-workspace-mode="expanded"] > marin-os-banner[hidden],
 body[data-workspace-mode="expanded"] > marin-app-header[hidden],
-body[data-workspace-mode="expanded"] > marin-app-footer[hidden],
-body[data-workspace-mode="expanded"] > marin-app-feedback[hidden] {
+body[data-workspace-mode="expanded"] > marin-app-footer[hidden] {
   display: none !important;
 }
 
