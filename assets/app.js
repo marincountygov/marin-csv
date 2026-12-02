@@ -785,7 +785,7 @@
     function applyWorkspaceLayout({ redraw = true } = {}) {
       if (elements.editorView.hidden || state.route !== "start" || !state.grid) return 0;
       const gridTop = elements.grid.getBoundingClientRect().top;
-      const footer = document.querySelector("marin-app-footer .app-footer");
+      const footer = document.querySelector("marin-app-footer");
       const footerHeight = state.workspaceMode === Workspace.MODES.NORMAL && footer
         ? footer.getBoundingClientRect().height
         : 0;
