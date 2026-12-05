@@ -48,6 +48,7 @@
       <!-- Written here, not left to the shell (which hides its own): some messages show only in this line. -->
       <div id="app-status-message" role="status" aria-live="polite"></div>
       <section id="start" class="csv-workspace" data-tab-section="start" aria-labelledby="start-heading" aria-busy="false">
+        <marin-actions context="page"></marin-actions>
         <div id="csv-operation-status" class="csv-operation-status" role="status" aria-live="polite" aria-atomic="true" hidden>
           <progress id="csv-operation-progress" aria-label="Marin CSV operation in progress"></progress>
           <div>
@@ -211,7 +212,7 @@
             </div>
 
             <nav id="csv-grid-pager" class="csv-grid-pager" aria-label="File rows" hidden>
-              <div class="action-group action-group--spaced" role="group" aria-label="Earlier pages">
+              <div class="action-group" role="group" aria-label="Earlier pages">
                 <button id="csv-first-page-button" type="button" class="action-button" data-icon="chevrons-left" aria-label="First" title="First page"></button>
                 <button id="csv-previous-page-button" type="button" class="action-button" data-icon="chevron-left" aria-label="Previous" title="Previous page"></button>
               </div>
@@ -221,7 +222,7 @@
                 <span id="csv-page-total">of 1</span>
                 <span id="csv-page-error" class="csv-inline-error" role="alert" hidden></span>
               </form>
-              <div class="action-group action-group--spaced" role="group" aria-label="Later pages">
+              <div class="action-group" role="group" aria-label="Later pages">
                 <button id="csv-next-page-button" type="button" class="action-button" data-icon="chevron-right" aria-label="Next" title="Next page"></button>
                 <button id="csv-last-page-button" type="button" class="action-button" data-icon="chevrons-right" aria-label="Last" title="Last page"></button>
               </div>
