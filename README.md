@@ -1,5 +1,7 @@
 # Marin CSV
 
+Open and edit CSV files in your browser
+
 Marin CSV is a standalone MarinOS viewer and editor for comma-, tab-,
 semicolon-, and pipe-delimited text files. It runs locally in the browser and
 treats every field as text, avoiding silent data conversion that spreadsheet
