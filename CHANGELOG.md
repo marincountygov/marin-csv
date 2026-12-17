@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The app can be added to a phone's, tablet's or computer's home screen, and opens offline after one visit with a connection.
+
 ## CSV-8 — 2026-12-01
 
 - Update the vendored Marin App Shell to 2.11.0, so the page no longer jumps as it loads.

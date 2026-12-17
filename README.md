@@ -277,6 +277,10 @@ committing.
 Created from Marin App Template 2.0.8. The app vendors Marin App Shell 2.2.0,
 including the Marin UI 1.38.0 baseline. Do not edit `vendor/marinos/` directly.
 
+## Home screen
+
+The app can be added to a phone's, tablet's or computer's home screen, where it opens in its own window. After one visit with a connection, it also opens offline. It comes from the shared App Shell (`pwa:` in `marin.yml`).
+
 ## Security and privacy
 
 CSV contents remain on the application origin. The app does not upload them or
