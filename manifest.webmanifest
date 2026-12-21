@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Marin CSV",
   "short_name": "Marin CSV",
-  "description": "Open and edit CSV files in your browser",
+  "description": "Open CSV files to edit or convert in your browser",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

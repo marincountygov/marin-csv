@@ -77,13 +77,17 @@ node --test \
   "$ROOT_DIR/tests/test_recovery_store.js" \
   "$ROOT_DIR/tests/test_recovery_coordinator.js" \
   "$ROOT_DIR/tests/test_tabulator_adapter.js" \
-  "$ROOT_DIR/tests/test_workspace_state.js"
+  "$ROOT_DIR/tests/test_workspace_state.js" \
+  "$ROOT_DIR/tests/test_convert_core.js" \
+  "$ROOT_DIR/tests/test_convert_worker.js"
+python3 "$ROOT_DIR/tests/test_conversion.py"
 printf 'CSV preservation engine, local recovery, large-file policy, Papa Parse integration, and Tabulator adapter: PASS\n'
 
 case "$BROWSER_MODE" in
   http)
     python3 "$ROOT_DIR/tests/browser_csv.py"
     python3 "$ROOT_DIR/tests/browser_files.py"
+    python3 "$ROOT_DIR/tests/browser_convert.py"
     python3 "$ROOT_DIR/tests/browser_workspace.py"
     python3 "$ROOT_DIR/tests/browser_recovery.py"
     python3 "$ROOT_DIR/tests/browser_smoke.py"
@@ -92,6 +96,7 @@ case "$BROWSER_MODE" in
   in-memory)
     python3 "$ROOT_DIR/tests/browser_csv.py" --in-memory
     python3 "$ROOT_DIR/tests/browser_files.py" --in-memory
+    python3 "$ROOT_DIR/tests/browser_convert.py" --in-memory
     python3 "$ROOT_DIR/tests/browser_workspace.py" --in-memory
     python3 "$ROOT_DIR/tests/browser_recovery.py" --in-memory
     python3 "$ROOT_DIR/tests/browser_smoke.py" --in-memory

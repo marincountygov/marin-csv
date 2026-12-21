@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Restore the original Convert layout with a visible file drop target, bounded scrollable queue, and separate conversion, progress, and result panels. Use theme-aware shell icons and support keyboard activation of the drop target.
+
+- Add Edit and Convert page tabs; keep editing state when switching views.
+- Convert batches of CSV files to separate text-only XLSX files in one ZIP, using app-owned ZIP32 and native browser compression.
+- Add parser, worker, ZIP structure, text fidelity and browser routing/download tests.
+
 - The app can be added to a phone's, tablet's or computer's home screen, and opens offline after one visit with a connection.
 
 ## CSV-8 — 2026-12-01
