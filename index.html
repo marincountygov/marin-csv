@@ -9,7 +9,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Marin CSV | Marin County</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%23000'/%3E%3Cg fill='none' stroke='%23e5b53b' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round' transform='translate(9,9) scale(1.25)'%3E%3Cpath d='M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z'/%3E%3Cpath d='M14 2v6h6M8 13h2M8 17h2M14 13h2M14 17h2'/%3E%3C/g%3E%3C/svg%3E">
-    <meta name="description" content="Open and edit CSV files in your browser">
+    <meta name="description" content="Open CSV files to edit or convert in your browser">
     <link rel="stylesheet" href="vendor/marinos/marinos.css">
     <link rel="stylesheet" href="vendor/third-party/tabulator.min.css">
     <link rel="stylesheet" href="assets/app.css">
@@ -24,18 +24,19 @@
     <script src="assets/recovery-coordinator.js" defer></script>
     <script src="assets/workspace-state.js" defer></script>
     <script src="assets/tabulator-adapter.js" defer></script>
+    <script src="assets/convert.js" defer></script>
     <script src="assets/app.js" defer></script>
   </head>
   <body>
     <noscript>
       <div class="container app-alert app-alert--warning">
-        JavaScript is required to open and edit delimited text files in your browser.
+        JavaScript is required to open, edit, and convert delimited text files in your browser.
       </div>
     </noscript>
 
     <marin-os-banner></marin-os-banner>
 
-    <marin-app-header app-name="Marin CSV" app-description="Open and edit CSV files in your browser">
+    <marin-app-header app-name="Marin CSV" app-description="Open CSV files to edit or convert in your browser">
       <template data-icon>
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
@@ -43,6 +44,10 @@
         </svg>
       </template>
     </marin-app-header>
+    <nav class="mm-page-tabs" id="page-tabs" aria-label="Sections">
+      <a href="#start" data-tab="start" aria-current="page">Edit</a>
+      <a href="#convert" data-tab="convert">Convert</a>
+    </nav>
 
     <main id="main" class="container app-main">
       <!-- Written here, not left to the shell (which hides its own): some messages show only in this line. -->
@@ -329,8 +334,92 @@
         </dialog>
       </section>
 
+      <section id="convert" class="app-page-heading convert-workflow" data-tab-section="convert" aria-labelledby="convert-heading" hidden>
+        <div class="convert-heading">
+          <div>
+            <h2 id="convert-heading">Convert CSV to Excel</h2>
+            <p class="convert-lead">Select your CSV files. Each becomes a separate Excel workbook, delivered in one ZIP archive.</p>
+          </div>
+          <span class="convert-privacy">Files stay on this device</span>
+        </div>
+
+        <div class="convert-upload">
+          <button id="convert-dropzone" class="convert-dropzone" data-button-kind="content" type="button" aria-label="Choose CSV files" aria-describedby="convert-upload-help">
+            <span class="convert-drop-icon" data-icon="upload" aria-hidden="true"></span>
+            <span class="convert-drop-title">Drop CSV files anywhere</span>
+            <span id="convert-upload-help" class="convert-drop-subtitle">or use the options below to select files or a folder</span>
+          </button>
+          <div class="convert-file-actions">
+            <button id="convert-choose-files" type="button" class="action-button" data-icon="file-spreadsheet" aria-describedby="convert-upload-help">Choose CSV files</button>
+            <button id="convert-choose-folder" type="button" class="action-button" data-icon="folder-open">Choose folder</button>
+            <input id="convert-folder-input" type="file" accept=".csv,text/csv" aria-label="Choose a CSV folder" webkitdirectory multiple hidden>
+            <span class="convert-action-hint">You can add files in multiple batches.</span>
+          </div>
+        </div>
+
+        <div class="convert-queue-head">
+          <div>
+            <h3 id="convert-files-heading">Files to convert <span id="convert-file-count" class="convert-count">0</span></h3>
+            <p id="convert-queue-details" class="convert-muted">No files selected</p>
+          </div>
+          <div class="convert-queue-actions">
+            <label for="convert-delimiter" class="convert-select-label">CSV separator</label>
+            <select id="convert-delimiter">
+              <option value="auto">Detect automatically</option>
+              <option value="comma">Comma (,)</option>
+              <option value="semicolon">Semicolon (;)</option>
+              <option value="tab">Tab</option>
+              <option value="pipe">Pipe (|)</option>
+            </select>
+            <button type="button" id="convert-clear-files" class="action-button" disabled>Clear list</button>
+          </div>
+        </div>
+        <div class="convert-queue" role="region" aria-labelledby="convert-files-heading">
+          <p id="convert-empty-state" class="convert-empty">Add one or more CSV files to start a conversion.</p>
+          <ul id="convert-file-list" class="convert-file-list" aria-label="Selected files" tabindex="0" hidden></ul>
+        </div>
+
+        <div class="convert-submit">
+          <div>
+            <p class="convert-submit-title">Preserve text exactly</p>
+            <p class="convert-muted">Every field is written as Excel text. No automatic numbers, dates, or formulas.</p>
+          </div>
+          <div class="convert-submit-buttons">
+            <button id="convert-convert-button" type="button" class="primary" disabled>Convert to Excel</button>
+            <button id="convert-cancel-button" type="button" class="action-button" hidden>Cancel</button>
+          </div>
+        </div>
+
+        <section id="convert-progress-area" class="convert-progress" aria-label="Conversion progress" hidden>
+          <div class="convert-progress-head">
+            <strong id="convert-progress-message">Preparing conversion…</strong>
+            <span id="convert-progress-count">0 of 0</span>
+          </div>
+          <progress id="convert-progress-bar" value="0" max="100" aria-label="Overall conversion progress"></progress>
+          <p id="convert-progress-detail" class="convert-muted">Reading files locally</p>
+        </section>
+        <section id="convert-result-area" class="convert-result" aria-labelledby="convert-result-heading" hidden>
+          <div class="convert-result-top">
+            <div>
+              <h3 id="convert-result-heading">Conversion finished</h3>
+              <p id="convert-result-summary">Your ZIP archive is ready.</p>
+            </div>
+            <button id="convert-download-button" type="button" class="primary" hidden>Download ZIP</button>
+          </div>
+          <p id="convert-result-errors" class="convert-muted"></p>
+        </section>
+        <p id="convert-app-message" class="convert-announcement" role="status" aria-live="polite" aria-atomic="true"></p>
+
+        <div class="convert-explainer">
+          <div><strong>One CSV → one XLSX</strong><span>Original filenames are retained; duplicates get numbered.</span></div>
+          <div><strong>No reformatting</strong><span>Leading zeros, identifiers, and formula-looking text are kept as strings.</span></div>
+          <div><strong>No upload</strong><span>Conversion runs locally, including offline. Files are not saved in browser recovery.</span></div>
+        </div>
+      </section>
+
       <marin-app-info app-name="Marin CSV" repo="marin-csv" security-src="security.json">
         <template data-about>
+          <p>The Convert tab creates one XLSX per CSV and downloads them together in a ZIP. Values remain text; conversion runs in memory without saving source files in local recovery.</p>
           <p>Marin CSV is a local-browser viewer and editor for comma-, tab-, semicolon-, and pipe-delimited text files. Every field is treated as text, so identifiers, leading zeros, long numbers, date-like values, and formula-like values are not converted automatically.</p>
           <p>The app keeps the original file bytes. Downloading an untouched file reproduces those bytes exactly. After an edit, Marin CSV preserves the original delimiter, UTF-8 byte-order mark, line-ending style, trailing newline setting, and unchanged row representations wherever possible.</p>
           <p>Files are processed on your device and are not sent to the County of Marin or a third-party service. A same-origin Web Worker performs parsing when the app is served through HTTP or HTTPS, keeping long parsing work off the interface thread.</p>

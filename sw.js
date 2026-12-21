@@ -16,7 +16,7 @@
 // Apps may share one web address, so every cache name starts with the repo name and a colon, and no other is touched.
 const CONFIG = {
   "repo": "marin-csv",
-  "version": "3.17.0-a404a547eceb",
+  "version": "3.17.0-4dc02a50d823",
   "mode": "full",
   "dataTypes": [
     "json",
@@ -33,6 +33,11 @@ const CONFIG = {
     "./",
     "assets/app.css",
     "assets/app.js",
+    "assets/convert-csv-core.js",
+    "assets/convert-worker.js",
+    "assets/convert-xlsx-core.js",
+    "assets/convert-zip32.js",
+    "assets/convert.js",
     "assets/csv-engine.js",
     "assets/csv-worker.js",
     "assets/document-loader.js",

@@ -3,7 +3,7 @@
   "name": "Marin CSV",
   "type": "app",
   "url": "https://marincountygov.github.io/marin-csv/",
-  "description": "Open and edit CSV files in your browser",
+  "description": "Open CSV files to edit or convert in your browser",
   "audience": "staff",
   "status": "alpha",
   "owner": "County of Marin",

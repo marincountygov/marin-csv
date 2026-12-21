@@ -1,5 +1,7 @@
 # Marin CSV
 
+Use **Edit** to view or edit one delimited file, or **Convert** to create one Excel workbook per CSV in a single ZIP. Convert keeps all fields as text and stores no recovery data. Conversion supports comma, semicolon, tab and pipe separators and UTF-8 or BOM-marked UTF-16. Failed files are reported without partial workbooks. Limits: 500 CSV files, 200 MiB per file, 750 MiB combined input, 2 GiB ZIP output and Excel worksheet/cell limits.
+
 Open and edit CSV files in your browser
 
 Marin CSV is a standalone MarinOS viewer and editor for comma-, tab-,

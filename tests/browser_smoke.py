@@ -179,6 +179,7 @@ def fixture_page(context, current_page, url: str, *, javascript: bool = True, re
             "assets/recovery-coordinator.js",
             "assets/workspace-state.js",
             "assets/tabulator-adapter.js",
+            "assets/convert.js",
             "assets/app.js",
         ):
             page.add_script_tag(content=(ROOT / relative).read_text(encoding="utf-8"))

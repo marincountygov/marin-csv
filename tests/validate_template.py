@@ -39,6 +39,7 @@ EXPECTED_SCRIPTS = [
     "assets/recovery-coordinator.js",
     "assets/workspace-state.js",
     "assets/tabulator-adapter.js",
+    "assets/convert.js",
     "assets/app.js",
 ]
 

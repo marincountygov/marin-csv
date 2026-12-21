@@ -190,3 +190,7 @@ Do not add a library, package, font, GitHub Action, container, outside script or
 3. Add it only after the list has it, at the exact version listed.
 
 `.github/workflows/shared-checks.yml` checks every pull request against the list. Never change that file, or hide a file from the check, to make it pass.
+
+## Convert workflow
+
+Convert is a separate, read-only, streaming transformation. Keep its parser independent of Edit and never use it as an alternate editor parser. It writes one XLSX per source CSV, every field as text, in one ZIP; no input or generated workbook is written to recovery or sent over the network. Do not add ZIP64, executable formulas, coercion, or new runtime dependencies. Use the app-owned ZIP32 regression tests and preserve the pinned App Shell.

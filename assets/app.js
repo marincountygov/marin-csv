@@ -730,7 +730,7 @@
 
     function applicationRoute() {
       const route = Workspace.routeName(window.location.hash);
-      return ["start", "about", "security", "accessibility", "tech", "updates"].includes(route)
+      return ["start", "convert", "about", "security", "accessibility", "tech", "updates"].includes(route)
         ? route
         : "start";
     }
@@ -740,6 +740,7 @@
         document.querySelector(".skip-link"),
         document.querySelector("marin-os-banner"),
         document.querySelector("marin-app-header"),
+        document.querySelector("#page-tabs"),
         document.querySelector("marin-app-footer"),
       ].filter(Boolean);
     }
@@ -844,6 +845,13 @@
     function syncRouteState() {
       state.route = applicationRoute();
       document.body.dataset.csvRoute = state.route;
+      const converting = state.route === "convert";
+      elements.fileInput.multiple = converting;
+      elements.fileInput.accept = converting ? ".csv,text/csv" : ".csv,.tsv,.psv,.txt,text/csv,text/tab-separated-values,text/plain";
+      document.querySelectorAll("#page-tabs a[data-tab]").forEach((link) => {
+        if (link.dataset.tab === state.route) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+      });
       if (state.route !== "start" && state.workspaceMode === Workspace.MODES.EXPANDED) {
         setWorkspaceMode(Workspace.MODES.NORMAL, { announce: false });
       }
@@ -1756,10 +1764,21 @@
     marinUpload({
       input: elements.fileInput,
       accept: [".csv", ".tsv", ".psv", ".txt"],
-      onFile: (file) => {
-        if (!state.busy) withDiscardConfirmation(() => loadFile(file));
+      multiple: true,
+      onFiles: (files) => {
+        const route = applicationRoute();
+        if (route === "convert") {
+          window.MarinCsvConvert?.addFiles(files);
+        } else if (route === "start" && !state.busy && files.length) {
+          if (files.length > 1) announce("Edit opens one file at a time. Only the first selected file will open.");
+          withDiscardConfirmation(() => loadFile(files[0]));
+        }
       },
-      onMessage: rejectFile,
+      onMessage: (message) => {
+        const route = applicationRoute();
+        if (route === "convert") window.MarinCsvConvert?.say(message);
+        else if (route === "start") rejectFile(message);
+      },
     });
     elements.openAnotherButton.addEventListener("click", () => withDiscardConfirmation(clearDocumentAndShowOpenView));
     elements.downloadButton.addEventListener("click", downloadCurrent);
